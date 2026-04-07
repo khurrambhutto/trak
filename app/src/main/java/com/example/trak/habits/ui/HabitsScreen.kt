@@ -135,30 +135,28 @@ fun HabitsScreen(
                                     )
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Column {
-                                    Text(
-                                        text = habit.name,
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        color = MaterialTheme.colorScheme.onSurface
-                                    )
-                                    Text(
-                                        text = if (habit.streakCount == 1) {
-                                            "1 day streak"
-                                        } else {
-                                            "${habit.streakCount} day streak"
-                                        },
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
+                                Text(
+                                    text = habit.name,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
                             }
-                            Text(
-                                text = habit.streakCount.toString().padStart(2, '0'),
-                                style = MaterialTheme.typography.titleLarge.copy(
-                                    fontWeight = FontWeight.Bold
-                                ),
-                                color = NothingRed
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    text = habit.streakCount.toString(),
+                                    style = MaterialTheme.typography.titleLarge.copy(
+                                        fontWeight = FontWeight.Bold
+                                    ),
+                                    color = NothingRed
+                                )
+                                Text(
+                                    text = "\uD83D\uDD25",
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                            }
                         }
                     }
                 }
